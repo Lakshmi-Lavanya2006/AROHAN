@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Leave Application</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("lll.jpg.png");
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+header {
+    background: #174A78;
+    color: white;
+    text-align: center;
+    padding: 18px 10px;
+    position: relative;
+    min-height: 125px;
+}
+
+.logo {
+    position: absolute;
+    left: 25px;
+    top: 15px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: white;
+    border: 3px solid white;
+}
+
+.logo-right {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: white;
+    border: 3px solid white;
+}
+
+header h2 { margin: 8px 0; font-size: 25px; }
+header h3 { margin: 5px; }
+header p { margin: 7px; letter-spacing: 2px; }
+
+nav {
+    background: #CDE7FF;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+}
+
+nav button {
+    background: #1769AA;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav button:hover { background: #0D4778; }
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    margin: 30px auto;
+    background: rgba(220,238,255,.96);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.25);
+}
+
+h2 { color: #174A78; text-align: center; }
+
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+    color: #174A78;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #9BBBD8;
+    border-radius: 6px;
+    background: #F5FAFF;
+    font-size: 15px;
+}
+
+textarea { resize: vertical; min-height: 85px; }
+
+.main-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #1769AA;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.main-btn:hover { background: #0D4778; }
+
+.small-btn {
+    padding: 9px 14px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+}
+
+.approve { background: #168447; }
+.reject { background: #C0392B; }
+.whatsapp { background: #128C4A; }
+.clear-btn { background: #C0392B; }
+
+.hidden { display: none; }
+
+.application-card {
+    background: #F5FAFF;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 5px solid #1769AA;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.status { font-weight: bold; }
+
+footer {
+    text-align: center;
+    color: white;
+    background: #174A78;
+    padding: 15px;
+    margin-top: 35px;
+}
+
+@media(max-width:600px) {
+    .logo {
+        position: static;
+        display: block;
+        margin: auto;
+        width: 75px;
+        height: 75px;
+    }
+
+    header h2 { font-size: 19px; }
+
+    .container {
+        width: 94%;
+        padding: 17px;
+    }
+
+    nav button { flex: 1 1 40%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="logo.jpg.jpeg" class="logo" alt="Left Logo">
+    <img src="PREM.jpeg" class="logo-right" alt="Prema Logo">
+    <h1>AROHAN AI FELLOWSHIP PROGRAM</h1>
+    <h3>ARAKU VALLEY</h3>
+    <p>STUDENTS LEAVE APPLICATION</p>
+</header>
+
+<nav>
+    <button onclick="showPage('studentPage')">Student Leave Application</button>
+    <button onclick="showPage('adminLoginPage')">Admin Login</button>
+    <button onclick="showPage('statusPage')">Check Status</button>
+</nav>
+
+<!-- STUDENT APPLICATION -->
+
+<div class="container" id="studentPage">
+    <h2>Student Leave Application Form</h2>
+
+    <form id="leaveForm" onsubmit="submitApplication(event)">
+
+        <label>Student Full Name</label>
+        <input type="text" id="studentName"
+        placeholder="Enter Student Name"
+        oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'').replace(/\s{2,}/g,' ')"
+        pattern="[A-Za-z]+( [A-Za-z]+)*"
+        title="Only English alphabets and spaces are allowed"
+        required>
+
+        <label>Student ID</label>
+        <input type="text" id="studentId"
+        placeholder="Enter Student ID"
+        oninput="this.value=this.value.replace(/[^A-Za-z0-9-]/g,'').toUpperCase()"
+        required>
+
+        <label>Student Phone Number</label>
+        <input type="tel" id="studentPhone"
+        placeholder="Enter 10 Digit Indian Mobile Number"
+        maxlength="10"
+        inputmode="numeric"
+        oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
+        pattern="[6-9][0-9]{9}"
+        title="Enter a valid 10 digit Indian mobile number"
+        required>
+
+        <label>Parent Phone Number</label>
+        <input type="tel" id="parentPhone"
+        placeholder="Enter Parent 10 Digit Mobile Number"
+        maxlength="10"
+        inputmode="numeric"
+        oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)"
+        pattern="[6-9][0-9]{9}"
+        title="Enter a valid 10 digit Indian mobile number"
+        required>
+
+        <label>Going Date</label>
+        <input type="date" id="goingDate" required>
+
+        <label>Returning Date</label>
+        <input type="date" id="returnDate" required>
+
+        <label>Purpose of Leave</label>
+        <textarea id="purpose" placeholder="Enter Leave Purpose" required></textarea>
+
+        <button type="submit" class="main-btn">Submit Application</button>
+    </form>
+
+    <p id="submitMessage"></p>
+</div>
+
+<!-- ADMIN LOGIN -->
+
+<div class="container hidden" id="adminLoginPage">
+    <h2>Admin Login</h2>
+
+    <label>Username</label>
+    <input type="text" id="adminUsername" placeholder="Enter Username">
+
+    <label>Password</label>
+    <input type="password" id="adminPasswordInput" placeholder="Enter Password">
+
+    <button class="main-btn" onclick="adminLogin()">Login</button>
+
+    <p style="text-align:center;">
+        <a href="#" onclick="forgotPassword();return false;">Forgot Password?</a>
+    </p>
+
+    <p style="text-align:center;">
+        <a href="#" onclick="openChangePassword();return false;">Change Password</a>
+    </p>
+</div>
+
+<!-- FORGOT PASSWORD -->
+
+<div class="container hidden" id="forgotPasswordPage">
+    <h2>Forgot Password</h2>
+
+    <label>Admin Username</label>
+    <input type="text" id="forgotUsername" placeholder="Enter Admin Username">
+
+    <button class="main-btn" onclick="verifyForgotUsername()">Verify Username</button>
+
+    <div id="forgotPasswordFields" class="hidden">
+
+        <label>New Password</label>
+        <input type="password" id="forgotNewPassword" placeholder="Enter New Password">
+
+        <label>Confirm New Password</label>
+        <input type="password" id="forgotConfirmPassword" placeholder="Confirm New Password">
+
+        <button class="main-btn" onclick="resetForgotPassword()">Reset Password</button>
+    </div>
+
+    <p id="forgotMessage"></p>
+
+    <button class="main-btn" onclick="showPage('adminLoginPage')">Back to Login</button>
+</div>
+
+<!-- CHANGE PASSWORD PAGE -->
+
+<div class="container hidden" id="changePasswordPage">
+    <h2>Change Admin Password</h2>
+
+    <label>Old Password</label>
+    <input type="password" id="oldPassword">
+
+    <label>New Password</label>
+    <input type="password" id="newPassword">
+
+    <label>Confirm New Password</label>
+    <input type="password" id="confirmPassword">
+
+    <button class="main-btn" onclick="changePassword()">Change Password</button>
+
+    <p id="passwordMessage"></p>
+
+    <button class="main-btn" onclick="showPage('adminLoginPage')">Back to Login</button>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+
+<div class="container hidden" id="adminDashboard">
+    <h2>Admin Dashboard</h2>
+
+    <button class="main-btn" onclick="showAllApplications()">View Pending Applications</button>
+
+    <div id="allApplications"></div>
+
+    <hr>
+
+    <h2>Monthly Student Leave Report</h2>
+
+    <label>Enter Student Full Name</label>
+    <input type="text" id="reportStudentName"
+    placeholder="Enter Exact Student Name"
+    oninput="this.value=this.value.replace(/[^A-Za-z ]/g,'').replace(/\s{2,}/g,' ')">
+
+    <label>Select Month</label>
+    <input type="month" id="reportMonth">
+
+    <button class="main-btn" onclick="searchMonthlyReport()">Search Monthly Report</button>
+
+    <div id="monthlyReport"></div>
+
+    <hr>
+
+    <h2>Clear Student Data</h2>
+    <p style="text-align:center;">This will permanently delete all saved student applications.</p>
+
+    <button class="main-btn clear-btn" onclick="clearStudentData()">Clear All Student Data</button>
+
+    <button class="main-btn" onclick="adminLogout()">Logout</button>
+</div>
+
+<!-- CHECK STATUS -->
+
+<div class="container hidden" id="statusPage">
+    <h2>Check Application Status</h2>
+
+    <label>Enter Student ID</label>
+    <input type="text" id="checkStudentId"
+    placeholder="Enter Student ID"
+    oninput="this.value=this.value.replace(/[^A-Za-z0-9-]/g,'').toUpperCase()">
+
+    <button class="main-btn" onclick="checkStatus()">Check Status</button>
+
+    <div id="statusResult"></div>
+</div>
+
+<footer>
+    AROHAN AI FELLOWSHIP PROGRAM | ARAKU VALLEY
+</footer>
+
+<script>
+
+let applications = JSON.parse(localStorage.getItem("leaveApplications")) || [];
+
+let savedUsername = localStorage.getItem("adminUsername") || "admin";
+let savedPassword = localStorage.getItem("adminPassword") || "1234";
+
+function saveApplications() {
+    localStorage.setItem("leaveApplications", JSON.stringify(applications));
+}
+
+function showPage(pageId) {
+    const pages = [
+        "studentPage",
+        "adminLoginPage",
+        "forgotPasswordPage",
+        "changePasswordPage",
+        "adminDashboard",
+        "statusPage"
+    ];
+
+    pages.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+function submitApplication(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("studentName").value.trim();
+    const studentId = document.getElementById("studentId").value.trim().toUpperCase();
+    const studentPhone = document.getElementById("studentPhone").value;
+    const parentPhone = document.getElementById("parentPhone").value;
+    const goingDate = document.getElementById("goingDate").value;
+    const returnDate = document.getElementById("returnDate").value;
+    const purpose = document.getElementById("purpose").value.trim();
+
+    const namePattern = /^[A-Za-z]+( [A-Za-z]+)*$/;
+    const phonePattern = /^[6-9][0-9]{9}$/;
+
+    if (!namePattern.test(name)) {
+        alert("Student Name should contain only English alphabets and spaces.");
+        return;
+    }
+
+    if (!phonePattern.test(studentPhone)) {
+        alert("Enter a valid 10 digit Indian Student Mobile Number.");
+        return;
+    }
+
+    if (!phonePattern.test(parentPhone)) {
+        alert("Enter a valid 10 digit Indian Parent Mobile Number.");
+        return;
+    }
+
+    if (returnDate < goingDate) {
+        alert("Returning Date cannot be before Going Date.");
+        return;
+    }
+
+    const application = {
+        name,
+        studentId,
+        studentPhone,
+        parentPhone,
+        goingDate,
+        returnDate,
+        purpose,
+        status: "Pending",
+        rejectionReason: ""
+    };
+
+    applications.push(application);
+    saveApplications();
+
+    document.getElementById("leaveForm").reset();
+
+    document.getElementById("submitMessage").innerHTML =
+        "<b style='color:green;'>Application Successfully Submitted!</b>";
+}
+
+function adminLogin() {
+    const username = document.getElementById("adminUsername").value;
+    const password = document.getElementById("adminPasswordInput").value;
+
+    savedUsername = localStorage.getItem("adminUsername") || "admin";
+    savedPassword = localStorage.getItem("adminPassword") || "1234";
+
+    if (username === savedUsername && password === savedPassword) {
+        showPage("adminDashboard");
+        showAllApplications();
+    } else {
+        alert("Invalid Username or Password!");
+    }
+}
+
+function adminLogout() {
+    showPage("adminLoginPage");
+    document.getElementById("adminUsername").value = "";
+    document.getElementById("adminPasswordInput").value = "";
+}
+
+function showAllApplications() {
+    const container = document.getElementById("allApplications");
+
+    const pendingApplications = applications
+        .map((app, index) => ({ app, index }))
+        .filter(item => item.app.status === "Pending");
+
+    if (pendingApplications.length === 0) {
+        container.innerHTML = "<p style='text-align:center;'>No Pending Applications Found.</p>";
+        return;
+    }
+
+    container.innerHTML = "";
+
+    pendingApplications.forEach(item => {
+        const app = item.app;
+        const index = item.index;
+
+        const card = document.createElement("div");
+        card.className = "application-card";
+
+        const details = document.createElement("div");
+        details.innerHTML = `
+            <h3>${escapeHTML(app.name)}</h3>
+            <p><b>Student ID:</b> ${escapeHTML(app.studentId)}</p>
+            <p><b>Student Phone:</b> ${escapeHTML(app.studentPhone)}</p>
+            <p><b>Parent Phone:</b> ${escapeHTML(app.parentPhone)}</p>
+            <p><b>Going Date:</b> ${escapeHTML(app.goingDate)}</p>
+            <p><b>Returning Date:</b> ${escapeHTML(app.returnDate)}</p>
+            <p><b>Purpose:</b> ${escapeHTML(app.purpose)}</p>
+            <p><b>Status:</b> <span class="status">Pending</span></p>
+        `;
+
+        card.appendChild(details);
+
+        const approveButton = document.createElement("button");
+        approveButton.className = "small-btn approve";
+        approveButton.textContent = "Approve";
+        approveButton.onclick = () => updateStatus(index, "Approved");
+
+        const rejectButton = document.createElement("button");
+        rejectButton.className = "small-btn reject";
+        rejectButton.textContent = "Reject";
+        rejectButton.onclick = () => rejectApplication(index);
+
+        card.appendChild(approveButton);
+        card.appendChild(rejectButton);
+
+        container.appendChild(card);
+    });
+}
+
+function updateStatus(index, status) {
+    applications[index].status = status;
+    applications[index].rejectionReason = "";
+    saveApplications();
+
+    showAllApplications();
+
+    if (status === "Approved") {
+        const app = applications[index];
+
+        const message =
+            `Hello ${app.name}, your leave application from ${app.goingDate} to ${app.returnDate} has been APPROVED by AROHAN AI FELLOWSHIP PROGRAM, ARAKU VALLEY.`;
+
+        const whatsappURL =
+            "https://wa.me/91" + app.studentPhone +
+            "?text=" + encodeURIComponent(message);
+
+        window.open(whatsappURL, "_blank");
+    }
+}
+
+function rejectApplication(index) {
+    const reason = prompt("Enter Rejection Reason:");
+
+    if (reason === null || reason.trim() === "") {
+        alert("Please enter a rejection reason.");
+        return;
+    }
+
+    applications[index].status = "Rejected";
+    applications[index].rejectionReason = reason.trim();
+
+    saveApplications();
+    showAllApplications();
+}
+
+function checkStatus() {
+    const studentId = document.getElementById("checkStudentId").value.trim().toUpperCase();
+
+    const result = applications.filter(app =>
+        app.studentId.toUpperCase() === studentId
+    );
+
+    const container = document.getElementById("statusResult");
+    container.innerHTML = "";
+
+    if (result.length === 0) {
+        container.innerHTML = "<p>No Application Found.</p>";
+        return;
+    }
+
+    result.forEach(app => {
+        const card = document.createElement("div");
+        card.className = "application-card";
+
+        card.innerHTML = `
+            <p><b>Student Name:</b> ${escapeHTML(app.name)}</p>
+            <p><b>Student ID:</b> ${escapeHTML(app.studentId)}</p>
+            <p><b>Going Date:</b> ${escapeHTML(app.goingDate)}</p>
+            <p><b>Returning Date:</b> ${escapeHTML(app.returnDate)}</p>
+            <p><b>Status:</b> ${escapeHTML(app.status)}</p>
+            ${app.rejectionReason ? `<p><b>Reason:</b> ${escapeHTML(app.rejectionReason)}</p>` : ""}
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+function searchMonthlyReport() {
+    const name = document.getElementById("reportStudentName").value.trim().toLowerCase();
+    const month = document.getElementById("reportMonth").value;
+    const container = document.getElementById("monthlyReport");
+
+    if (!name || !month) {
+        alert("Please enter Student Name and select Month.");
+        return;
+    }
+
+    const results = applications.filter(app =>
+        app.name.trim().toLowerCase() === name &&
+        app.status === "Approved" &&
+        app.goingDate.startsWith(month)
+    );
+
+    if (results.length === 0) {
+        container.innerHTML = "<p>No approved leave applications found for this student in this month.</p>";
+        return;
+    }
+
+    let html = `
+        <div class="application-card">
+        <h3>Monthly Leave Report</h3>
+        <p><b>Student Name:</b> ${escapeHTML(results[0].name)}</p>
+        <p><b>Month:</b> ${escapeHTML(month)}</p>
+        <p><b>Total Approved Applications:</b> ${results.length}</p>
+        <hr>
+    `;
+
+    results.forEach((app, index) => {
+        html += `
+            <p><b>Application ${index + 1}</b></p>
+            <p>Going Date: ${escapeHTML(app.goingDate)}</p>
+            <p>Returning Date: ${escapeHTML(app.returnDate)}</p>
+            <hr>
+        `;
+    });
+
+    html += "</div>";
+    container.innerHTML = html;
+}
+
+function openChangePassword() {
+    document.getElementById("oldPassword").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+    document.getElementById("passwordMessage").innerHTML = "";
+
+    showPage("changePasswordPage");
+}
+
+function changePassword() {
+    const oldPass = document.getElementById("oldPassword").value;
+    const newPass = document.getElementById("newPassword").value;
+    const confirmPass = document.getElementById("confirmPassword").value;
+
+    const currentPassword = localStorage.getItem("adminPassword") || "1234";
+
+    if (oldPass !== currentPassword) {
+        alert("Old Password is Incorrect!");
+        return;
+    }
+
+    if (newPass.length < 6) {
+        alert("New Password must contain at least 6 characters.");
+        return;
+    }
+
+    if (newPass !== confirmPass) {
+        alert("New Password and Confirm Password do not match.");
+        return;
+    }
+
+    localStorage.setItem("adminPassword", newPass);
+
+    document.getElementById("passwordMessage").innerHTML =
+        "<b style='color:green;'>Password Changed Successfully!</b>";
+
+    document.getElementById("oldPassword").value = "";
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+}
+
+function forgotPassword() {
+    document.getElementById("forgotUsername").value = "";
+    document.getElementById("forgotNewPassword").value = "";
+    document.getElementById("forgotConfirmPassword").value = "";
+
+    document.getElementById("forgotPasswordFields").classList.add("hidden");
+    document.getElementById("forgotMessage").innerHTML = "";
+
+    showPage("forgotPasswordPage");
+}
+
+function verifyForgotUsername() {
+    const username = document.getElementById("forgotUsername").value;
+    const currentUsername = localStorage.getItem("adminUsername") || "admin";
+
+    if (username === currentUsername) {
+        document.getElementById("forgotPasswordFields").classList.remove("hidden");
+        document.getElementById("forgotMessage").innerHTML =
+            "<span style='color:green;'>Username Verified. Enter New Password.</span>";
+    } else {
+        alert("Invalid Admin Username!");
+    }
+}
+
+function resetForgotPassword() {
+    const newPass = document.getElementById("forgotNewPassword").value;
+    const confirmPass = document.getElementById("forgotConfirmPassword").value;
+
+    if (newPass.length < 6) {
+        alert("Password must contain at least 6 characters.");
+        return;
+    }
+
+    if (newPass !== confirmPass) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    localStorage.setItem("adminPassword", newPass);
+
+    document.getElementById("forgotMessage").innerHTML =
+        "<b style='color:green;'>Password Reset Successfully! Please Login.</b>";
+
+    document.getElementById("forgotPasswordFields").classList.add("hidden");
+    document.getElementById("forgotUsername").value = "";
+}
+
+function clearStudentData() {
+    const confirmClear = confirm(
+        "Are you sure? This will permanently delete ALL student leave applications and reports."
+    );
+
+    if (!confirmClear) {
+        return;
+    }
+
+    applications = [];
+    saveApplications();
+
+    document.getElementById("allApplications").innerHTML =
+        "<p style='text-align:center;'>All Student Data Cleared.</p>";
+
+    document.getElementById("monthlyReport").innerHTML = "";
+    document.getElementById("reportStudentName").value = "";
+    document.getElementById("reportMonth").value = "";
+
+    alert("All Student Data Cleared Successfully!");
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+</script>
+
+</body>
+</html>
